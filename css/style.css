@@ -61,6 +61,12 @@ a {
   min-height: 30px;
   margin-bottom: 0;
   background: transparent;
+  mix-blend-mode: difference;
+  color: #ffffff;
+}
+
+.site-header a {
+  color: inherit;
 }
 
 .site-name,
@@ -249,18 +255,4 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js-reveal .reveal { transition: none; opacity: 1; }
-}
-
-
-/* Header color inversion */
-.site-header a {
-  transition: color 180ms ease;
-}
-
-.site-header a[data-header-tone="light"] {
-  color: #ffffff;
-}
-
-.site-header a[data-header-tone="dark"] {
-  color: #171717;
 }
