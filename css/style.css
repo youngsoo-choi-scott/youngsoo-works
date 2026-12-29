@@ -1,0 +1,266 @@
+:root {
+  --background: #ffffff;
+  --text: #171717;
+  --muted: #a7a7a7;
+  --page-gutter: 10px;
+  --column-gap: 10px;
+  --item-gap: 20px;
+  --caption-gap: 6px;
+  --font: 'Inter Tight', 'Pretendard', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--background);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-shell {
+  min-height: 100svh;
+  padding: 6px var(--page-gutter);
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header,
+.site-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.site-header {
+  position: fixed;
+  top: 6px;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 30px;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.site-name,
+.header-nav a {
+  white-space: nowrap;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.header-nav {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--column-gap);
+  width: 100%;
+  padding-top: 36px;
+}
+
+.gallery-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--item-gap);
+  min-width: 0;
+}
+
+.project-card {
+  display: block;
+  min-width: 0;
+}
+
+.project-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-caption {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-top: var(--caption-gap);
+  color: var(--text);
+}
+
+.project-caption span:last-child {
+  flex: 0 0 auto;
+  text-align: right;
+  color: var(--muted);
+}
+
+/* Scroll reveal: opacity only, with no hover effect or movement. */
+.js-reveal .reveal {
+  opacity: 0;
+  transition: opacity 650ms ease;
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding-top: 400px;
+  color: var(--text);
+  background: transparent;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap);
+}
+
+.information-bg {
+  background: #aaff00;
+}
+
+.information-page {
+  width: 100%;
+  margin: 44px 0 0 0;
+}
+
+.information-intro {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.information-copy {
+  width: 100%;
+  margin: 12px 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--column-gap);
+  font-size: 16px;
+}
+
+.information-meta {
+  color: var(--muted);
+}
+
+.text-link {
+  display: inline-block;
+}
+
+.project-detail {
+  width: 100%;
+  margin-top: 44px;
+}
+
+.detail-heading {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.detail-image {
+  margin: 10px 0 0 0;
+  width: 100%;
+}
+
+.detail-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.detail-description {
+  width: 100%;
+  margin: 12px 0 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--column-gap);
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.detail-meta {
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-gutter: 5px;
+    --column-gap: 6px;
+    --item-gap: 14px;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  .header-nav {
+    gap: 7px;
+  }
+
+  .project-caption {
+    font-size: 13px;
+  }
+
+  .site-footer {
+    font-size: 13px;
+  }
+
+  .detail-heading {
+    font-size: 28px;
+  }
+
+  .site-name,
+  .header-nav a {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js-reveal .reveal { transition: none; opacity: 1; }
+}
+
+
+/* Header color inversion */
+.site-header a {
+  transition: color 180ms ease;
+}
+
+.site-header a[data-header-tone="light"] {
+  color: #ffffff;
+}
+
+.site-header a[data-header-tone="dark"] {
+  color: #171717;
+}
