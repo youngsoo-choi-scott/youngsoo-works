@@ -6,7 +6,23 @@
   --column-gap: 10px;
   --item-gap: 20px;
   --caption-gap: 6px;
-  --font: 'Inter Tight', 'Pretendard', sans-serif;
+  --font: 'Bookk Gothic', sans-serif;
+}
+
+@font-face {
+  font-family: 'Bookk Gothic';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkGothic-Lt.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bookk Gothic';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2302@1.0/BookkGothic-Bd.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
 }
 
 * { box-sizing: border-box; }
@@ -22,7 +38,7 @@ body {
   background: var(--background);
   font-family: var(--font);
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
@@ -72,8 +88,8 @@ a {
 .site-name,
 .header-nav a {
   white-space: nowrap;
-  font-size: 20px;
-  font-weight: 800;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .header-nav {
@@ -88,7 +104,7 @@ a {
   align-items: start;
   gap: var(--column-gap);
   width: 100%;
-  padding-top: 36px;
+  padding-top: 42px;
 }
 
 .gallery-column {
@@ -155,9 +171,9 @@ a {
 .information-intro {
   margin: 0;
   font-size: 48px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .information-copy {
@@ -185,9 +201,9 @@ a {
 
 .detail-heading {
   font-size: 48px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 .detail-image {
@@ -209,9 +225,17 @@ a {
   align-items: start;
   gap: var(--column-gap);
   font-size: 16px;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.01em;
   word-break: keep-all;
   overflow-wrap: break-word;
+}
+
+.detail-description a {
+  transition: color 0.25s ease;
+}
+
+.detail-description a:hover {
+  color: var(--muted);
 }
 
 .detail-meta {
